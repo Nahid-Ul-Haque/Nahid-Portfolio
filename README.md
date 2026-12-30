@@ -114,7 +114,7 @@ Open [http://localhost:3000](http://localhost:3000) in your browser to view the 
 
 ## Contact
 
-- **Name:** Nahidul Hoque — Full Stack Developer
+- **Name:** Nahidul Hoque 
 - **Location:** Riyadh, Saudi Arabia
 - **Email:** [nahidalhaque849@gmail.com](mailto:nahidalhaque849@gmail.com)
 - **WhatsApp:** [+966 53 360 8416](https://wa.me/966533608416)
