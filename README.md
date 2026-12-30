@@ -1,36 +1,122 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Nahid Portfolio
 
-## Getting Started
+> **"Don't just read my CV. Test my work."**
 
-First, run the development server:
+A responsive, proof-based Full Stack Developer portfolio built with **Next.js (App Router)**, **JavaScript**, and **Tailwind CSS**. Designed to highlight real projects, clear engineering decisions, and recruiter-friendly navigation with seamless Dark/Light theme support.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+---
+
+## Key Features
+
+- **Dark & Light Mode Toggle**
+  - Defaults to a sleek dark theme with an instant Light/Dark toggle.
+  - Persists user preference using `localStorage` and applies the theme before first paint via an inline initialization script in `app/layout.js` to prevent flash of unstyled content (FOUC).
+- **Responsive Navigation (`components/Header.jsx`)**
+  - **Tablet & Desktop (`md:` and up):** Centered floating pill navbar with scroll shadow, brand monogram (`NH` / `N. HOQUE`), section links, and `Hire Me` CTA.
+  - **Mobile (`< md`):** Compact `Menu` trigger opening a slide-out sidebar drawer with smooth transitions, backdrop click close, `Escape` key support, body scroll lock, and `inert`-based focus management to keep accessibility clean.
+- **Custom Branding & Favicon**
+  - Custom `NH` monogram logo styled with a blue accent gradient ring (`#89AACC` → `#4E85BF`).
+  - Ready for custom favicon/tab icons (`app/icon.*` or `public/images/`).
+- **Modular Sections**
+  - **Hero:** Eyebrow tagline, name, role, summary, and quick action CTAs (WhatsApp, Email, CV placeholder).
+  - **Selected Works (`02 // Archive`):** Structured project case studies featuring problem, solution, tech stack, and live/repo links.
+  - **Career Trajectory (`03 // System.Log(History)`):** Vertical stacked timeline separating **Work History**, **Education History**, and additional notes.
+  - **Contact (`04 // Initiate Sequence`):** Direct contact channels (Email, WhatsApp, GitHub, LinkedIn) alongside a clean inquiry form with `mailto:` fallback.
+  - **Footer:** Compact identity, navigation links, presence, and copyright.
+- **Interview-Ready JavaScript Codebase**
+  - Built intentionally with **JavaScript** (no TypeScript) so every file, component, and helper can be clearly explained and maintained.
+
+---
+
+## Tech Stack
+
+- **Framework:** Next.js (App Router, Turbopack)
+- **Language:** JavaScript (React)
+- **Styling:** Tailwind CSS with CSS custom properties (`:root` / `[data-theme="dark"]` / `[data-theme="light"]`)
+- **Typography:** `Inter` (`--font-body`) & `Instrument Serif` (`--font-display`) via `next/font/google`
+- **Icons / Assets:** Custom `NH` monogram SVG / transparent logo asset
+
+---
+
+## Project Structure
+
+```text
+nahid-portfolio/
+├── app/
+│   ├── globals.css          # Theme tokens (Dark/Light), Tailwind mappings, smooth scroll
+│   ├── layout.js            # RootLayout, fonts, metadata, themeInitScript
+│   └── page.js              # Main landing page assembling all sections
+├── components/
+│   ├── Header.jsx           # Floating pill navbar (desktop) + accessible slide-out sidebar (mobile)
+│   ├── ThemeToggle.jsx      # Dark/Light theme switcher synced with localStorage
+│   ├── Hero.jsx             # Introduction, role, summary, and primary CTAs
+│   ├── SelectedWorks.jsx    # Project archive cards (Problem, Solution, Tech, Links)
+│   ├── CareerTrajectory.jsx # Vertical Work History & Education timeline
+│   ├── ContactSection.jsx   # Direct links + mailto-backed inquiry form
+│   └── Footer.jsx           # Footer links & social presence
+├── content/
+│   ├── profile.js           # Personal info, summary, visa status, languages & contact links
+│   └── projects.js          # Project entries (RAY Clinic, Sandbox Portfolio, etc.)
+├── public/
+│   └── images/              # Logo / favicon / media assets
+├── next.config.mjs          # Next.js configuration
+└── package.json
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## What Has Been Completed
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- [x] Project architecture switched to **Next.js (App Router) + JavaScript + Tailwind CSS**.
+- [x] Global design tokens and Dark/Light color system in `app/globals.css`.
+- [x] Fonts (`Inter`, `Instrument Serif`), metadata, and flash-free theme script in `app/layout.js`.
+- [x] `ThemeToggle.jsx` with `localStorage` persistence.
+- [x] `Header.jsx` with desktop pill navbar, mobile slide-out sidebar, keyboard (`Escape`) close, and `inert` accessibility handling.
+- [x] Custom `NH` brand logo integration and transparent favicon preparation.
+- [x] `content/profile.js` drafted with verified details (Name, Role, Experience, Location, Visa Status, Languages, Contact links).
+- [x] Portfolio sections built: `Hero`, `SelectedWorks`, `CareerTrajectory` (vertical layout), `ContactSection`, and `Footer`.
+- [x] Browser hydration warning diagnosis (`cz-shortcut-listen` extension check) and React `aria-hidden` focus warning resolved.
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## Pending / Next Steps
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- [ ] Attach finalized `cv.pdf` and replace the CV placeholder in `content/profile.js`.
+- [ ] Add 3rd project details and measured outcomes to `content/projects.js`.
+- [ ] Finalize Work History & Education data directly in `content/profile.js` / `app/page.js`.
+- [ ] Place transparent logo/favicon inside `app/` (`icon.png` / `icon.svg`) and `public/images/`.
+- [ ] Verify production build (`npm run build`) and deploy to Vercel.
+- [ ] *(Planned)* EN/AR RTL switch, honest Job Match engine (no fake percentages), and separate Saudi booking demo.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## Local Setup & Commands
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+# Install dependencies
+npm install
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+# Run development server
+npm run dev
+
+# Build for production
+npm run build
+
+# Start production server
+npm run start
+```
+
+Open [http://localhost:3000](http://localhost:3000) in your browser to view the site.
+
+> **Tip:** The small floating `N` badge in the bottom-left corner appears **only in local development** (Next.js Dev Tools) and is automatically hidden in production builds.
+
+---
+
+## Contact
+
+- **Name:** Nahidul Hoque — Full Stack Developer
+- **Location:** Riyadh, Saudi Arabia
+- **Email:** [nahidalhaque849@gmail.com](mailto:nahidalhaque849@gmail.com)
+- **WhatsApp:** [+966 53 360 8416](https://wa.me/966533608416)
+- **GitHub:** [github.com/Nahid-Ul-Haque](https://github.com/Nahid-Ul-Haque)
+- **LinkedIn:** [linkedin.com/in/nahid-ul-hoque](https://www.linkedin.com/in/nahid-ul-hoque/)
