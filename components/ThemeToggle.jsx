@@ -1,16 +1,19 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
-export default function ThemeToggle() {
-  const [theme, setTheme] = useState("dark");
-
-  useEffect(() => {
+function getInitialTheme() {
+  if (typeof document !== "undefined") {
     const current = document.documentElement.getAttribute("data-theme");
     if (current === "dark" || current === "light") {
-      setTheme(current);
+      return current;
     }
-  }, []);
+  }
+  return "dark";
+}
+
+export default function ThemeToggle() {
+  const [theme, setTheme] = useState(getInitialTheme);
 
   function toggleTheme() {
     const next = theme === "dark" ? "light" : "dark";
